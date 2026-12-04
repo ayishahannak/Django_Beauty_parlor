@@ -1,0 +1,128 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beauty Bliss | Beauty Parlor</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <a href="{% url 'home' %}">Beauty<span>Bliss</span></a>
+    </div>
+
+    <nav class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'home' %}#about">About</a>
+        <a href="{% url 'home' %}#services">Services</a>
+        <a href="{% url 'home' %}#specialists">Specialists</a>
+        <a href="{% url 'home' %}#pricing">Pricing</a>
+        <a href="{% url 'home' %}#blog">Blog</a>
+        <a href="{% url 'home' %}#contact">Contact</a>
+    </nav>
+
+    <div class="nav-buttons">
+        <a href="{% url 'login' %}" class="login-btn">Login</a>
+        <a href="{% url 'register' %}" class="register-btn">Register</a>
+    </div>
+
+</header>
+
+
+<!-- MAIN PAGE CONTENT -->
+
+<main>
+
+    {% block content %}
+
+    {% endblock %}
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer" id="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-column">
+
+            <h2>Beauty<span>Bliss</span></h2>
+
+            <p>
+                Welcome to Beauty Bliss. Experience professional
+                beauty treatments, skincare, haircare and relaxing
+                spa services in a comfortable environment.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Popular Services</h3>
+
+            <ul>
+                <li><a href="{% url 'home' %}#services">Skin Care</a></li>
+                <li><a href="{% url 'home' %}#services">Hair Care</a></li>
+                <li><a href="{% url 'home' %}#services">Makeup</a></li>
+                <li><a href="{% url 'home' %}#services">Nail Care</a></li>
+                <li><a href="{% url 'home' %}#services">Body Massage</a></li>
+            </ul>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'home' %}#about">About Us</a></li>
+                <li><a href="{% url 'home' %}#services">Services</a></li>
+                <li><a href="{% url 'home' %}#pricing">Pricing</a></li>
+                <li><a href="{% url 'home' %}#contact">Contact</a></li>
+            </ul>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Contact Information</h3>
+
+            <p>Beauty Bliss, Kerala, India</p>
+            <p>Phone: +91 9876543210</p>
+            <p>Email: beautyparlor@example.com</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            Copyright © 2026 Beauty Bliss.
+            All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

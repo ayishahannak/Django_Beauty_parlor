@@ -1,0 +1,393 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <p class="subtitle">WELCOME TO OUR BEAUTY PARLOR</p>
+        <h1>Beauty & Wellness Center</h1>
+        <p>
+            Discover the beauty within you. Enjoy professional beauty
+            treatments, skincare, haircare and relaxing spa services.
+        </p>
+        <a href="#services" class="btn">Explore Services</a>
+        <a href="#contact" class="btn btn-light">Contact Us</a>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section about" id="about">
+    <div class="about-image">
+        <img src="{% static 'images/salon.jpg' %}" alt="Beauty Salon">
+    </div>
+
+    <div class="about-content">
+        <p class="subtitle">ABOUT OUR PARLOR</p>
+        <h2>Benefits of Beauty & Spa Treatments</h2>
+
+        <p>
+            Experience professional beauty care in a peaceful and
+            comfortable environment. Our beauty services help you
+            relax, refresh and feel confident.
+        </p>
+
+        <ul>
+            <li>Improves skin health and appearance</li>
+            <li>Helps you relax and reduce stress</li>
+            <li>Improves hair health</li>
+            <li>Enhances your natural beauty</li>
+            <li>Provides professional personal care</li>
+        </ul>
+
+        <a href="#services" class="btn">Discover More</a>
+    </div>
+</section>
+
+<!-- SPECIAL OFFERS -->
+<section class="section offers">
+    <div class="section-heading">
+        <p class="subtitle">SPECIAL FOR YOU</p>
+        <h2>Our Special Packages</h2>
+    </div>
+
+    <div class="card-container">
+        <div class="offer-card">
+            <h3>Book Your Treatment</h3>
+            <p>Enjoy professional beauty treatments designed especially for you.</p>
+            <a href="#contact">Book Now →</a>
+        </div>
+
+        <div class="offer-card">
+            <h3>Great Gift Packages</h3>
+            <p>Surprise your loved ones with our special beauty and spa packages.</p>
+            <a href="#pricing">View Packages →</a>
+        </div>
+
+        <div class="offer-card">
+            <h3>Special Offers & Deals</h3>
+            <p>Discover exciting offers on our selected beauty services.</p>
+            <a href="#pricing">Explore Offers →</a>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="section services" id="services">
+    <div class="section-heading">
+        <p class="subtitle">WHAT WE OFFER</p>
+        <h2>Our Beauty Services</h2>
+        <p>Professional treatments to make you look and feel beautiful.</p>
+    </div>
+
+    <div class="card-container">
+
+        <div class="service-card">
+            <img src="{% static 'images/facial.jpg' %}" alt="Facial">
+            <div class="service-info">
+                <h3>Skin Care</h3>
+                <p>Refresh your skin with our professional facial and skincare treatments.</p>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="{% static 'images/hair.jpg' %}" alt="Hair Care">
+            <div class="service-info">
+                <h3>Hair Care</h3>
+                <p>Give your hair the care it deserves with our expert hair services.</p>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="{% static 'images/makeup.jpg' %}" alt="Makeup">
+            <div class="service-info">
+                <h3>Makeup</h3>
+                <p>Look stunning for every occasion with our professional makeup services.</p>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="{% static 'images/nails.jpg' %}" alt="Nail Care">
+            <div class="service-info">
+                <h3>Nail Care</h3>
+                <p>Enjoy beautiful nails with our manicure and pedicure services.</p>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="{% static 'images/spa.jpg' %}" alt="Spa">
+            <div class="service-info">
+                <h3>Body Massage</h3>
+                <p>Relax your body and mind with our soothing massage treatments.</p>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="{% static 'images/haircut.jpg' %}" alt="Hair Styling">
+            <div class="service-info">
+                <h3>Hair Styling</h3>
+                <p>Discover beautiful hairstyles created by our professionals.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TREATMENTS SECTION -->
+<section class="section treatments">
+    <div class="section-heading">
+        <p class="subtitle">OUR SPECIALTIES</p>
+        <h2>Popular Treatments</h2>
+    </div>
+
+    <div class="treatment-container">
+        <div class="treatment-item">
+            <h3>Facial Treatment</h3>
+            <p>Refresh and nourish your skin with our facial treatments.</p>
+        </div>
+
+        <div class="treatment-item">
+            <h3>Hair Treatment</h3>
+            <p>Professional hair care for healthy and beautiful hair.</p>
+        </div>
+
+        <div class="treatment-item">
+            <h3>Hot Stone Massage</h3>
+            <p>Relax and enjoy a peaceful massage experience.</p>
+        </div>
+
+        <div class="treatment-item">
+            <h3>Aromatherapy</h3>
+            <p>Enjoy relaxing treatments with aromatic essential oils.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PRICES SECTION -->
+<section class="section prices">
+    <div class="section-heading">
+        <p class="subtitle">OUR PRICE LIST</p>
+        <h2>Beauty Treatment Prices</h2>
+        <p>Affordable prices for professional beauty services.</p>
+    </div>
+
+    <div class="price-container">
+
+        <div class="price-box">
+            <h3>Skin Care</h3>
+            <p>Basic Facial <span>₹500</span></p>
+            <p>Deep Cleansing <span>₹800</span></p>
+            <p>Skin Treatment <span>₹1,000</span></p>
+            <p>Face Cleanup <span>₹400</span></p>
+        </div>
+
+        <div class="price-box">
+            <h3>Hair Care</h3>
+            <p>Haircut <span>₹300</span></p>
+            <p>Hair Spa <span>₹800</span></p>
+            <p>Hair Styling <span>₹500</span></p>
+            <p>Hair Treatment <span>₹1,200</span></p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PRICING PACKAGES -->
+<section class="section pricing" id="pricing">
+    <div class="section-heading">
+        <p class="subtitle">SPECIAL PACKAGES</p>
+        <h2>Choose Your Beauty Package</h2>
+    </div>
+
+    <div class="card-container">
+
+        <div class="pricing-card">
+            <h3>Basic Package</h3>
+            <h2>₹999</h2>
+            <p>For One Month</p>
+
+            <ul>
+                <li>Basic Facial</li>
+                <li>Hair Styling</li>
+                <li>Manicure</li>
+                <li>Beauty Consultation</li>
+            </ul>
+
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured">
+            <h3>Premium Package</h3>
+            <h2>₹2,499</h2>
+            <p>For Three Months</p>
+
+            <ul>
+                <li>Premium Facial</li>
+                <li>Hair Spa</li>
+                <li>Pedicure</li>
+                <li>Body Massage</li>
+            </ul>
+
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+
+        <div class="pricing-card">
+            <h3>Luxury Package</h3>
+            <h2>₹4,999</h2>
+            <p>For Six Months</p>
+
+            <ul>
+                <li>All Facial Treatments</li>
+                <li>Hair Treatments</li>
+                <li>Makeup Services</li>
+                <li>Spa Treatments</li>
+            </ul>
+
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+    <div class="section-heading">
+        <p class="subtitle">CUSTOMER FEEDBACK</p>
+        <h2>What Our Customers Say</h2>
+    </div>
+
+    <div class="card-container">
+
+        <div class="testimonial-card">
+            <p>"Wonderful experience! The staff are friendly and the services are excellent."</p>
+            <h3>Happy Customer</h3>
+            <span>Customer</span>
+        </div>
+
+        <div class="testimonial-card">
+            <p>"I loved the relaxing atmosphere and professional beauty treatments."</p>
+            <h3>Satisfied Customer</h3>
+            <span>Customer</span>
+        </div>
+
+        <div class="testimonial-card">
+            <p>"Great service, affordable prices and a very comfortable environment."</p>
+            <h3>Valued Customer</h3>
+            <span>Customer</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="statistics">
+    <div>
+        <h2>500+</h2>
+        <p>Happy Customers</p>
+    </div>
+
+    <div>
+        <h2>50+</h2>
+        <p>Beauty Treatments</p>
+    </div>
+
+    <div>
+        <h2>5+</h2>
+        <p>Years of Experience</p>
+    </div>
+
+    <div>
+        <h2>10+</h2>
+        <p>Professional Staff</p>
+    </div>
+</section>
+
+<!-- BLOG SECTION -->
+<section class="section blog" id="blog">
+    <div class="section-heading">
+        <p class="subtitle">LATEST NEWS</p>
+        <h2>Beauty Tips & Articles</h2>
+    </div>
+
+    <div class="card-container">
+
+        <div class="blog-card">
+            <img src="{% static 'images/facial.jpg' %}" alt="Skincare">
+            <div class="blog-info">
+                <span>Beauty Tips</span>
+                <h3>How to Maintain Healthy Skin</h3>
+                <p>Discover simple skincare habits to keep your skin healthy and glowing.</p>
+                <a href="#contact">Read More →</a>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <img src="{% static 'images/hair.jpg' %}" alt="Hair Care">
+            <div class="blog-info">
+                <span>Hair Care</span>
+                <h3>Tips for Beautiful Hair</h3>
+                <p>Learn how to maintain strong, shiny and healthy hair.</p>
+                <a href="#contact">Read More →</a>
+            </div>
+        </div>
+
+        <div class="blog-card">
+            <img src="{% static 'images/spa.jpg' %}" alt="Spa">
+            <div class="blog-info">
+                <span>Wellness</span>
+                <h3>Benefits of Spa Treatments</h3>
+                <p>Explore how spa treatments can help you relax and refresh.</p>
+                <a href="#contact">Read More →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery">
+    <div class="section-heading">
+        <p class="subtitle">OUR BEAUTY WORLD</p>
+        <h2>Our Gallery</h2>
+    </div>
+
+    <div class="gallery-container">
+        <img src="{% static 'images/salon.jpg' %}" alt="Salon">
+        <img src="{% static 'images/facial.jpg' %}" alt="Facial">
+        <img src="{% static 'images/hair.jpg' %}" alt="Hair">
+        <img src="{% static 'images/makeup.jpg' %}" alt="Makeup">
+        <img src="{% static 'images/nails.jpg' %}" alt="Nail Care">
+        <img src="{% static 'images/spa.jpg' %}" alt="Spa">
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section contact" id="contact">
+    <div class="section-heading">
+        <p class="subtitle">GET IN TOUCH</p>
+        <h2>Contact Our Beauty Parlor</h2>
+        <p>We would love to help you look and feel your best.</p>
+    </div>
+
+    <div class="contact-content">
+        <div>
+            <h3>Visit Us</h3>
+            <p>Beauty Parlor, Kerala, India</p>
+        </div>
+
+        <div>
+            <h3>Call Us</h3>
+            <p>+91 9876543210</p>
+        </div>
+
+        <div>
+            <h3>Email Us</h3>
+            <p>beautyparlor@example.com</p>
+        </div>
+    </div>
+
+    <a href="{% url 'login' %}" class="btn">Login to Your Account</a>
+</section>
+
+{% endblock %}
