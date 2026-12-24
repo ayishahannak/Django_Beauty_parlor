@@ -1,0 +1,317 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .dash {
+        min-height: 100vh;
+        padding: 130px 0 60px;
+        background: linear-gradient(135deg, #f5f0ff, #eee7fa, #fff9f2);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Header */
+    .staff-header {
+        background: linear-gradient(135deg, #8061a6, #b69bd4);
+        padding: 35px;
+        border-radius: 20px;
+        margin-bottom: 35px;
+        color: white;
+        box-shadow: 0 12px 30px rgba(128, 97, 166, .2);
+    }
+
+    .staff-header h2 {
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .staff-header p {
+        margin: 0;
+        opacity: .9;
+    }
+
+    /* Statistics */
+    .stat {
+        padding: 28px;
+        border-radius: 18px;
+        min-height: 165px;
+        position: relative;
+        overflow: hidden;
+        transition: .3s;
+        box-shadow: 0 10px 25px rgba(91, 64, 130, .10);
+    }
+
+    .stat:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 15px 30px rgba(91, 64, 130, .18);
+    }
+
+    .stat p {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        opacity: .9;
+    }
+
+    .stat h2 {
+        font-size: 38px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .stat .icon {
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .s1 {
+        background: linear-gradient(135deg, #8061a6, #b69bd4);
+        color: white;
+    }
+
+    .s2 {
+        background: linear-gradient(135deg, #269b83, #76cbb1);
+        color: white;
+    }
+
+    .s3 {
+        background: linear-gradient(135deg, #c69a48, #efd28c);
+        color: white;
+    }
+
+    /* Booking Section */
+    .booking-card {
+        background: white;
+        border: 1px solid #e8def2;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(91, 64, 130, .08);
+        margin-top: 35px;
+    }
+
+    .booking-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .booking-heading h4 {
+        color: #594477;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .booking-heading span {
+        background: #eee5fb;
+        color: #76569b;
+        padding: 7px 16px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* Table */
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table thead th {
+        background: #f4edfc;
+        color: #594477;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 16px;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .table tbody td {
+        padding: 17px 16px;
+        color: #75677f;
+        font-size: 14px;
+        vertical-align: middle;
+        border-bottom: 1px solid #f0eaf5;
+    }
+
+    .table tbody tr {
+        transition: .2s;
+    }
+
+    .table tbody tr:hover {
+        background: #fbf8ff;
+    }
+
+    .customer-name {
+        color: #594477;
+        font-weight: 700;
+    }
+
+    /* Complete Button */
+    .complete-btn {
+        background: linear-gradient(135deg, #269b83, #65c7a8);
+        border: none;
+        color: white;
+        padding: 9px 17px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+        transition: .3s;
+        white-space: nowrap;
+    }
+
+    .complete-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(38, 155, 131, .25);
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 40px 15px !important;
+        color: #a395b1 !important;
+        font-size: 15px !important;
+    }
+
+    .empty-state div {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    /* Mobile */
+    @media(max-width:768px) {
+        .staff-header {
+            padding: 25px;
+        }
+
+        .staff-header h2 {
+            font-size: 24px;
+        }
+
+        .booking-card {
+            padding: 18px;
+        }
+
+        .booking-heading {
+            gap: 15px;
+        }
+
+        .table {
+            min-width: 650px;
+        }
+    }
+</style>
+
+<div class="dash">
+    <div class="container">
+
+        <!-- Welcome Header -->
+        <div class="staff-header">
+            <h2>Welcome, {{ user.username|title }} 👋</h2>
+            <p>Here's your work overview. Stay organized and manage your appointments!</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-4">
+                <div class="stat s1">
+                    <div class="icon">📅</div>
+                    <p>Upcoming Appointments</p>
+                    <h2>{{ upcoming|length }}</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat s2">
+                    <div class="icon">✅</div>
+                    <p>Completed Bookings</p>
+                    <h2>{{ completed }}</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat s3">
+                    <div class="icon">⭐</div>
+                    <p>My Rating</p>
+                    <h2>{{ rating }}</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Upcoming Work -->
+        <div class="booking-card">
+
+            <div class="booking-heading">
+                <h4>📋 Upcoming Work</h4>
+                <span>{{ upcoming|length }} Appointments</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Treatment</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for b in upcoming %}
+
+                        <tr>
+                            <td class="customer-name">
+                                👤 {{ b.customer.username }}
+                            </td>
+
+                            <td>{{ b.treatment }}</td>
+
+                            <td>📅 {{ b.date }}</td>
+
+                            <td>🕒 {{ b.time }}</td>
+
+                            <td>
+                                <form method="POST"
+                                      action="{% url 'complete_booking' b.id %}"
+                                      class="m-0">
+
+                                    {% csrf_token %}
+
+                                    <button class="complete-btn">
+                                        ✓ Mark Completed
+                                    </button>
+
+                                </form>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                <div>📭</div>
+                                No upcoming work available!
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

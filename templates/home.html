@@ -174,23 +174,21 @@
 
     <div class="price-container">
 
-        <div class="price-box">
-            <h3>Skin Care</h3>
-            <p>Basic Facial <span>₹500</span></p>
-            <p>Deep Cleansing <span>₹800</span></p>
-            <p>Skin Treatment <span>₹1,000</span></p>
-            <p>Face Cleanup <span>₹400</span></p>
-        </div>
+    {% regroup treatments by category as groups %}
 
+    {% for group in groups %}
         <div class="price-box">
-            <h3>Hair Care</h3>
-            <p>Haircut <span>₹300</span></p>
-            <p>Hair Spa <span>₹800</span></p>
-            <p>Hair Styling <span>₹500</span></p>
-            <p>Hair Treatment <span>₹1,200</span></p>
-        </div>
+            <h3>{{ group.grouper }}</h3>
 
-    </div>
+            {% for t in group.list %}
+                <p>{{ t.name }} <span>₹{{ t.price }}</span></p>
+            {% endfor %}
+        </div>
+    {% empty %}
+        <p>No prices added yet.</p>
+    {% endfor %}
+
+</div>
 </section>
 
 <!-- PRICING PACKAGES -->
@@ -257,38 +255,42 @@
         <h2>What Our Customers Say</h2>
     </div>
 
-    <div class="card-container">
+   <div class="card-container">
 
-        <div class="testimonial-card">
-            <p>"Wonderful experience! The staff are friendly and the services are excellent."</p>
-            <h3>Happy Customer</h3>
-            <span>Customer</span>
+    {% for r in reviews %}
+        <div class="testimonial-card text-center">
+
+            <h3 style="font-size: 18px; margin-bottom: 5px;">
+                {{ r.booking.customer.username|title }}
+            </h3>
+
+            <div style="color: #f5b301; font-size: 20px;">
+                {% for i in "12345" %}
+                    {% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}
+                {% endfor %}
+            </div>
+
+            <p style="margin: 10px 0;">"{{ r.comment }}"</p>
+
+            <small class="text-muted">{{ r.booking.treatment }}</small>
+
         </div>
+    {% empty %}
+        <p>No reviews yet.</p>
+    {% endfor %}
 
-        <div class="testimonial-card">
-            <p>"I loved the relaxing atmosphere and professional beauty treatments."</p>
-            <h3>Satisfied Customer</h3>
-            <span>Customer</span>
-        </div>
-
-        <div class="testimonial-card">
-            <p>"Great service, affordable prices and a very comfortable environment."</p>
-            <h3>Valued Customer</h3>
-            <span>Customer</span>
-        </div>
-
-    </div>
+</div>
 </section>
 
 <!-- STATISTICS -->
 <section class="statistics">
     <div>
-        <h2>500+</h2>
+        <h2>1000+</h2>
         <p>Happy Customers</p>
     </div>
 
     <div>
-        <h2>50+</h2>
+        <h2>200+</h2>
         <p>Beauty Treatments</p>
     </div>
 
@@ -383,11 +385,69 @@
 
         <div>
             <h3>Email Us</h3>
-            <p>beautyparlor@example.com</p>
+            <p>beautybliss@gmail.com</p>
         </div>
     </div>
 
     <a href="{% url 'login' %}" class="btn">Login to Your Account</a>
 </section>
 
+<footer class="footer" id="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-column">
+
+            <h2>Beauty<span>Bliss</span></h2>
+
+            <p>
+                Welcome to Beauty Bliss. Experience professional
+                beauty treatments, skincare, haircare and relaxing
+                spa services in a comfortable environment.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Popular Services</h3>
+
+            <ul>
+                <li><a href="{% url 'home' %}#services">Skin Care</a></li>
+                <li><a href="{% url 'home' %}#services">Hair Care</a></li>
+                <li><a href="{% url 'home' %}#services">Makeup</a></li>
+                <li><a href="{% url 'home' %}#services">Nail Care</a></li>
+                <li><a href="{% url 'home' %}#services">Body Massage</a></li>
+            </ul>
+
+        </div>
+
+
+
+
+
+        <div class="footer-column">
+
+            <h3>Contact Information</h3>
+
+            <p>Beauty Bliss, Kerala, India</p>
+            <p>Phone: +91 9876543210</p>
+            <p>Email: beautyparlor@example.com</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            Copyright © 2026 Beauty Bliss.
+            All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
 {% endblock %}

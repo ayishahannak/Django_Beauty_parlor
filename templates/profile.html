@@ -1,23 +1,54 @@
 {% extends 'base.html' %}
 
-{% block title %}My Profile{% endblock %}
+{% block title %}My Profile | Beauty Bliss{% endblock %}
 
 {% block content %}
 
-<div class="form-container">
+<section class="profile-section">
 
-    <h2>My Profile</h2>
+    <div class="profile-card">
 
-    <form method="POST">
+        <h1>My Profile</h1>
+        <p class="profile-subtitle">Your personal information</p>
 
-        {% csrf_token %}
+        <div class="profile-details">
 
-        {{ form.as_p }}
 
-        <button type="submit" class="btn">Update Profile</button>
+            <p><strong>Name:</strong> {{ user.username }}</p>
 
-    </form>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+{% if role %}
+    <p><strong>Role:</strong> {{ role }}</p>
+{% endif %}
 
-</div>
+            {% if profile %}
+
+                <p><strong>Age:</strong>
+                    {{ profile.age|default:"Not provided" }}
+                </p>
+
+                <p><strong>Gender:</strong>
+                    {{ profile.get_gender_display|default:"Not provided" }}
+                </p>
+
+<p><strong>Phone:</strong> {{ profile.phone|default:"Not provided" }}</p>
+                <p><strong>Address:</strong>
+                    {{ profile.address|default:"Not provided" }}
+                </p>
+
+            {% else %}
+
+                <p>Profile details have not been added yet.</p>
+
+            {% endif %}
+
+        </div>
+        {% if profile %}
+    <a href="{% url 'edit_profile' %}" class="btn register-submit">Edit Profile</a>
+{% endif %}
+
+    </div>
+
+</section>
 
 {% endblock %}

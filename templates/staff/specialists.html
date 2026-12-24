@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Specialists | Beauty Bliss{% endblock %}
+
+{% block content %}
+
+<section class="specialists-section">
+
+    <h1>Meet Our Specialists</h1>
+    <p>Meet our talented professionals dedicated to your beauty and care.</p>
+
+    <div class="specialists-container">
+
+        {% for specialist in specialists %}
+
+        <div class="specialist-card">
+
+            <div class="specialist-icon">
+                <span>✦</span>
+            </div>
+<h2>
+    {% if specialist.user.first_name or specialist.user.last_name %}
+        {{ specialist.user.first_name }} {{ specialist.user.last_name }}
+    {% else %}
+        {{ specialist.user.username }}
+    {% endif %}
+</h2>
+
+            <span class="specialist-role">Beauty Specialist</span>
+
+            <div class="specialist-details">
+                <p><strong>Age:</strong>
+                    {{ specialist.age|default:"Not provided" }}
+                </p>
+
+                <p><strong>Gender:</strong>
+                    {{ specialist.gender|default:"Not provided" }}
+                </p>
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>No specialists available currently.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .dash {
+        min-height: 100vh;
+        padding: 130px 0 60px;
+        background: linear-gradient(135deg, #fff0f5, #f8e8f0, #fdf6fa);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .dashboard-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .dashboard-header h2 {
+        font-size: 36px;
+        font-weight: 800;
+        color: #53243d;
+        letter-spacing: 1px;
+    }
+
+    .dashboard-header p {
+        color: #967287;
+        font-size: 15px;
+        margin-top: 10px;
+    }
+
+    .dashboard-line {
+        width: 70px;
+        height: 4px;
+        background: #d65a8b;
+        margin: 15px auto;
+        border-radius: 10px;
+    }
+
+    .stat {
+        position: relative;
+        overflow: hidden;
+        color: white;
+        border-radius: 22px;
+        padding: 30px 25px;
+        min-height: 205px;
+        box-shadow: 0 12px 30px rgba(75, 25, 55, 0.12);
+        transition: all .35s ease;
+        border: 1px solid rgba(255,255,255,.25);
+    }
+
+    .stat:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(75, 25, 55, .2);
+    }
+
+    .stat::before {
+        content: "";
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        background: rgba(255,255,255,.12);
+        border-radius: 50%;
+        right: -45px;
+        top: -50px;
+    }
+
+    .stat::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: rgba(255,255,255,.08);
+        border-radius: 50%;
+        right: 30px;
+        bottom: -60px;
+    }
+
+    .stat .icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(255,255,255,.22);
+        border-radius: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .stat p {
+        font-size: 15px;
+        font-weight: 600;
+        opacity: .9;
+        margin-bottom: 5px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .stat h2 {
+        font-size: 40px;
+        font-weight: 800;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .stat-1 {
+        background: linear-gradient(135deg, #b83270, #ed75a5);
+    }
+
+    .stat-2 {
+        background: linear-gradient(135deg, #6842a0, #a17be0);
+    }
+
+    .stat-3 {
+        background: linear-gradient(135deg, #d47b27, #f7b75c);
+    }
+
+    .stat-4 {
+        background: linear-gradient(135deg, #168a77, #4bc9a5);
+    }
+
+    .stat-5 {
+        background: linear-gradient(135deg, #287a9e, #64c4df);
+    }
+
+    .manage-section {
+        margin-top: 55px;
+        background: white;
+        padding: 35px;
+        border-radius: 22px;
+        text-align: center;
+        box-shadow: 0 10px 35px rgba(80, 30, 60, .08);
+    }
+
+    .manage-section h4 {
+        color: #53243d;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .manage-section p {
+        color: #927b89;
+        margin-bottom: 22px;
+    }
+
+    .manage-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #b83270, #e96c9e);
+        color: white !important;
+        padding: 13px 35px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: .3s;
+        box-shadow: 0 8px 20px rgba(184, 50, 112, .25);
+    }
+
+    .manage-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 25px rgba(184, 50, 112, .35);
+    }
+
+    @media(max-width:768px) {
+        .dashboard-header h2 {
+            font-size: 27px;
+        }
+
+        .stat {
+            min-height: 180px;
+        }
+
+        .manage-section {
+            padding: 25px 15px;
+        }
+    }
+</style>
+
+<div class="dash">
+    <div class="container">
+
+        <!-- Dashboard Heading -->
+        <div class="dashboard-header">
+            <h2>✨ Admin Dashboard</h2>
+            <div class="dashboard-line"></div>
+            <p>Welcome back, Admin! Here's your salon overview.</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row g-4 justify-content-center">
+
+            {% for title, value in cards %}
+
+            <div class="col-lg-4 col-md-6 col-sm-6">
+
+                <div class="stat stat-{{ forloop.counter }}">
+
+                    <div class="icon">
+                        {% if forloop.counter == 1 %}👩
+                        {% elif forloop.counter == 2 %}💇
+                        {% elif forloop.counter == 3 %}⏳
+                        {% elif forloop.counter == 4 %}✅
+                        {% else %}🏆{% endif %}
+                    </div>
+
+                    <p>{{ title }}</p>
+
+                    <h2>{{ value }}</h2>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Manage Bookings -->
+        <div class="manage-section">
+
+            <h4>📅 Manage Your Salon Bookings</h4>
+
+            <p>View and manage all customer appointments in one place.</p>
+
+            <a href="{% url 'admin_bookings' %}" class="manage-btn">
+                Manage Bookings &nbsp; →
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
