@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .wishlist-section {
+        margin-top: 130px;
+        margin-bottom: 60px;
+    }
+
+    .wishlist-heading {
+        color: #9c6275;
+        font-weight: 700;
+        font-size: 30px;
+    }
+
+    .wishlist-subtitle {
+        color: #999;
+        font-size: 14px;
+    }
+
+    .wishlist-card {
+        background: #fff;
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+
+    .wishlist-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .card-top {
+        background: #f8e8ed;
+        padding: 25px;
+        text-align: center;
+        position: relative;
+    }
+
+    .heart-icon {
+        font-size: 35px;
+        color: #c47a8b;
+    }
+
+    .category-badge {
+        background: white;
+        color: #ad7183;
+        border-radius: 20px;
+        padding: 6px 15px;
+        font-size: 12px;
+        display: inline-block;
+        margin-top: 12px;
+    }
+
+    .wishlist-card .card-body {
+        padding: 25px;
+        text-align: center;
+    }
+
+    .treatment-name {
+        color: #49353c;
+        font-weight: 700;
+        font-size: 19px;
+        margin-bottom: 15px;
+    }
+
+    .treatment-duration {
+        color: #888;
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .treatment-price {
+        color: #bd7188;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .book-btn {
+        background: #b87589;
+        color: white;
+        border-radius: 8px;
+        padding: 10px;
+        border: none;
+        width: 100%;
+        font-weight: 600;
+    }
+
+    .book-btn:hover {
+        background: #98566b;
+        color: white;
+    }
+
+    .remove-btn {
+        width: 100%;
+        border-radius: 8px;
+        margin-top: 10px;
+        padding: 9px;
+    }
+
+    .empty-box {
+        background: #fff5f8;
+        border-radius: 15px;
+        padding: 60px 20px;
+        text-align: center;
+        color: #a66b7d;
+    }
+
+    .empty-box h4 {
+        font-weight: 700;
+    }
+</style>
+
+<div class="container wishlist-section">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+        <h2 class="wishlist-heading">♡ My Wishlist</h2>
+        <p class="wishlist-subtitle">
+            Your favourite beauty treatments, all in one place.
+        </p>
+    </div>
+
+    <!-- Wishlist Cards -->
+    <div class="row g-4">
+
+        {% for i in items %}
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card wishlist-card">
+
+                <div class="card-top">
+
+                    <div class="heart-icon">♥</div>
+
+                    <span class="category-badge">
+                        {{ i.treatment.category }}
+                    </span>
+
+                </div>
+
+                <div class="card-body">
+
+                    <h5 class="treatment-name">
+                        {{ i.treatment.name }}
+                    </h5>
+
+                    <p class="treatment-duration">
+                        <i class="bi bi-clock"></i>
+                        {{ i.treatment.duration }} Minutes
+                    </p>
+
+                    <h4 class="treatment-price">
+                        ₹{{ i.treatment.price }}
+                    </h4>
+
+                    <a href="{% url 'book' %}?treatment={{ i.treatment.id }}"
+                       class="btn book-btn">
+                        <i class="bi bi-calendar-check"></i>
+                        Book Appointment
+                    </a>
+
+                    <button type="button"
+                            class="btn btn-outline-danger remove-btn"
+                            data-bs-toggle="modal"
+                            data-bs-target="#remove{{ i.id }}">
+                        <i class="bi bi-trash"></i>
+                        Remove from Wishlist
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Remove Confirmation Modal -->
+            <div class="modal fade" id="remove{{ i.id }}" tabindex="-1">
+
+                <div class="modal-dialog modal-dialog-centered">
+
+                    <div class="modal-content border-0 rounded-4">
+
+                        <div class="modal-body text-center p-4">
+
+                            <h5 class="mb-3">
+                                Remove {{ i.treatment.name }}?
+                            </h5>
+
+                            <p class="text-muted">
+                                Are you sure you want to remove this treatment?
+                            </p>
+
+                            <form method="POST"
+                                  action="{% url 'toggle_wishlist' i.treatment.id %}">
+
+                                {% csrf_token %}
+
+                                <button type="button"
+                                        class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+                                    Cancel
+                                </button>
+
+                                <button type="submit" class="btn btn-danger">
+                                    Yes, Remove
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <div class="empty-box">
+                <h1>♡</h1>
+                <h4>Your Wishlist is Empty!</h4>
+                <p class="mb-0">
+                    Explore our treatments and save your favourites here.
+                </p>
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

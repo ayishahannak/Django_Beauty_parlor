@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from .models import Feedback
+from .models import Feedback, StaffProfile
 from django.utils import timezone
 from .models import Booking
 
@@ -91,6 +91,13 @@ class BookingForm(forms.ModelForm):
 
         if already.exists():
             raise forms.ValidationError('You already have a booking at this date and time.')
+        date = data.get('date')
+        if date:
+            capacity = sum(s.max_per_day for s in StaffProfile.objects.filter(user__is_active=True))
+            booked = Booking.objects.filter(date=date).exclude(
+                status__in=['rejected', 'cancelled']).count()
+            if booked >= capacity:
+                raise forms.ValidationError('Fully booked on this date. Choose another day.')
         return data
 
 
@@ -99,7 +106,7 @@ class BookingForm(forms.ModelForm):
 class FeedbackForm(forms.ModelForm):
     class Meta:
         model = Feedback
-        fields = ['rating', 'comment']
+        fields = ['rating', 'comment','photo']
         widgets = {'comment': forms.Textarea(attrs={'rows': 3})}
 
 
@@ -109,3 +116,16 @@ class UserForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ['username', 'email']
+
+
+
+
+class StaffAddForm(UserCreationForm):
+    class Meta:
+        model = User
+        fields = ['username', 'email']
+
+class StaffDetailsForm(forms.ModelForm):
+    class Meta:
+        model = StaffProfile
+        fields = ['age', 'phone', 'address', 'max_per_day']

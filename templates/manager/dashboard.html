@@ -223,7 +223,11 @@
             <h4>📅 Manage Your Salon Bookings</h4>
 
             <p>View and manage all customer appointments in one place.</p>
-
+              <div class="card shadow border-0 rounded-4 p-4 mt-4 text-dark text-center">
+    <h4>Revenue</h4>
+    <p>Today: ₹{{ today_income }} | This Month: ₹{{ month_income }} | Total: ₹{{ total_income }}</p>
+    <a href="{% url 'revenue' %}">View full report</a>
+</div>
             <a href="{% url 'admin_bookings' %}" class="manage-btn">
                 Manage Bookings &nbsp; →
             </a>

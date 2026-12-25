@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="margin-top: 130px; margin-bottom: 50px;">
+    <h2 class="text-center mb-4">Customer Feedback</h2>
+    <div class="row g-4">
+        {% for r in reviews %}
+        <div class="col-md-4">
+            <div class="card shadow border-0 text-center h-100">
+                {% if r.photo and r.photo_approved %}
+                    <img src="{{ r.photo.url }}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="Service photo">
+                {% endif %}
+                <div class="card-body">
+                    <h5>{{ r.booking.customer.username|title }}</h5>
+                    <p class="text-warning">{% for i in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}{% endfor %}</p>
+                    <p>{{ r.comment }}</p>
+                    <small class="text-muted">{{ r.booking.treatment }}</small>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No reviews yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

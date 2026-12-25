@@ -5,47 +5,43 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib import messages
 from django.views.decorators.http import require_POST
 from .forms import RegisterForm
-from .models import CustomerProfile, StaffProfile , Booking ,Treatment, Feedback
+from .models import CustomerProfile, StaffProfile, Booking, Treatment, Feedback, Wishlist , income
 from django.db.models import Q
+
 from django.contrib.auth.decorators import login_required
 from django.forms import modelform_factory
 from .forms import UserForm
+from datetime import timedelta
+from django.utils import timezone
+from django.contrib.auth.decorators import login_required
+
 
 
 def home(request):
     treatments = Treatment.objects.order_by('category', 'id')
-    reviews = Feedback.objects.exclude(comment='').order_by('-id')[:3]
+
     return render(request, 'home.html', {
         'treatments': treatments,
-        'reviews': reviews,
+        'categories': [(n, 'images/' + img) for n, img in IMAGES.items()],
     })
 
 
+IMAGES = {'Hair Care': 'hair.jpg', 'Makeup': 'makeup.jpg', 'Nail Care': 'nails.jpg',
+          'Skin Care': 'facial.jpg', 'Body Care': 'spa.jpg'}
+
+def category(request, name):
+    saved = []
+    if request.user.is_authenticated:
+        saved = Wishlist.objects.filter(customer=request.user).values_list('treatment_id', flat=True)
+
+    return render(request, 'category.html', {
+        'name': name,
+        'image': 'images/' + IMAGES.get(name, 'salon.jpg'),
+        'treatments': Treatment.objects.filter(category=name),
+        'saved': saved,
+    })
 
 
-
-# def register_view(request):
-#     form = RegisterForm(request.POST or None)
-#
-#     if request.method == 'POST' and form.is_valid():
-#         user = form.save()
-#
-#         if form.cleaned_data['role'] == 'staff':
-#             Profile = StaffProfile
-#         else:
-#             Profile = CustomerProfile
-#
-#         Profile.objects.create(
-#             user=user,
-#             age=form.cleaned_data['age'],
-#             phone=form.cleaned_data['phone'],
-#             address=form.cleaned_data['address'],
-#         )
-#
-#         messages.success(request, 'Registered successfully. Please login.')
-#         return redirect('login')
-#
-#     return render(request, 'register.html', {'form': form})
 
 def register_view(request):
     form = RegisterForm(request.POST or None)
@@ -122,7 +118,7 @@ def edit_profile(request):
     if details is None:
         return redirect('profile')
 
-    DetailsForm = modelform_factory(type(details), fields=['age', 'phone', 'address'])
+    DetailsForm = modelform_factory(type(details), fields=['age', 'phone','gender', 'address'])
     user_form = UserForm(request.POST or None, instance=user)
     details_form = DetailsForm(request.POST or None, instance=details)
 
@@ -146,3 +142,36 @@ def my_bookings(request):
         Q(staff__user=request.user, status__in=['accepted', 'completed'])
     ).order_by('-date')
     return render(request, 'my_bookings.html', {'bookings': bookings})
+
+
+
+
+@login_required(login_url='login')
+def revenue(request):
+    done = Booking.objects.filter(status='completed')
+
+    if not request.user.is_superuser:
+        if not hasattr(request.user, 'staffprofile'):
+            return redirect('home')
+        done = done.filter(staff__user=request.user)
+
+    today = timezone.localdate()
+    monday = today - timedelta(days=today.weekday())
+    week = done.filter(date__range=[monday, monday + timedelta(days=6)])
+    month = done.filter(date__year=today.year, date__month=today.month)
+
+    cards = [
+        ('Today', income(done.filter(date=today))),
+        ('This Week', income(week)),
+        ('This Month', income(month)),
+    ]
+    return render(request, 'revenue.html',
+                  {'cards': cards, 'bookings': month.order_by('-date')})
+
+
+
+
+
+def reviews(request):
+    return render(request, 'reviews.html',
+                  {'reviews': Feedback.objects.order_by('-id')})

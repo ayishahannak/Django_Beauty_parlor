@@ -22,10 +22,15 @@ class BookingAdmin(admin.ModelAdmin):
             form.base_fields['staff'].queryset = StaffProfile.objects.filter(
                 user__is_active=True
             ).exclude(pk__in=busy)
+            full = [s.pk for s in StaffProfile.objects.all() if s.is_full(obj.date, obj.pk)]
+            form.base_fields['staff'].queryset = form.base_fields['staff'].queryset.exclude(pk__in=full)
         return form
 
 
 
 
 
-admin.site.register(Feedback)
+@admin.register(Feedback)
+class FeedbackAdmin(admin.ModelAdmin):
+    list_display = ['booking', 'rating', 'photo', 'photo_approved']
+    list_editable = ['photo_approved']

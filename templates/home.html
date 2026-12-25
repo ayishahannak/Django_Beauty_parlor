@@ -46,32 +46,32 @@
 </section>
 
 <!-- SPECIAL OFFERS -->
-<section class="section offers">
-    <div class="section-heading">
-        <p class="subtitle">SPECIAL FOR YOU</p>
-        <h2>Our Special Packages</h2>
-    </div>
+<!--<section class="section offers">-->
+<!--    <div class="section-heading">-->
+<!--        <p class="subtitle">SPECIAL FOR YOU</p>-->
+<!--        <h2>Our Special Packages</h2>-->
+<!--    </div>-->
 
-    <div class="card-container">
-        <div class="offer-card">
-            <h3>Book Your Treatment</h3>
-            <p>Enjoy professional beauty treatments designed especially for you.</p>
-            <a href="#contact">Book Now →</a>
-        </div>
+<!--    <div class="card-container">-->
+<!--        <div class="offer-card">-->
+<!--            <h3>Book Your Treatment</h3>-->
+<!--            <p>Enjoy professional beauty treatments designed especially for you.</p>-->
+<!--            <a href="#contact">Book Now →</a>-->
+<!--        </div>-->
 
-        <div class="offer-card">
-            <h3>Great Gift Packages</h3>
-            <p>Surprise your loved ones with our special beauty and spa packages.</p>
-            <a href="#pricing">View Packages →</a>
-        </div>
+<!--        <div class="offer-card">-->
+<!--            <h3>Great Gift Packages</h3>-->
+<!--            <p>Surprise your loved ones with our special beauty and spa packages.</p>-->
+<!--            <a href="#pricing">View Packages →</a>-->
+<!--        </div>-->
 
-        <div class="offer-card">
-            <h3>Special Offers & Deals</h3>
-            <p>Discover exciting offers on our selected beauty services.</p>
-            <a href="#pricing">Explore Offers →</a>
-        </div>
-    </div>
-</section>
+<!--        <div class="offer-card">-->
+<!--            <h3>Special Offers & Deals</h3>-->
+<!--            <p>Discover exciting offers on our selected beauty services.</p>-->
+<!--            <a href="#pricing">Explore Offers →</a>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</section>-->
 
 <!-- SERVICES SECTION -->
 <section class="section services" id="services">
@@ -166,28 +166,42 @@
 
 <!-- PRICES SECTION -->
 <section class="section prices">
-    <div class="section-heading">
-        <p class="subtitle">OUR PRICE LIST</p>
-        <h2>Beauty Treatment Prices</h2>
-        <p>Affordable prices for professional beauty services.</p>
-    </div>
+<!--    <div class="section-heading">-->
+<!--        <p class="subtitle">OUR PRICE LIST</p>-->
+<!--        <h2>Beauty Treatment Prices</h2>-->
+<!--        <p>Affordable prices for professional beauty services.</p>-->
+<!--    </div>-->
+<div class="section-heading">
+    <p class="subtitle">BOOK YOUR APPOINTMENT</p>
+    <h2>Choose a Service to Book</h2>
+    <h3>Click a category to see prices, duration and book your slot.</h3>
+</div>
+<!--    <div class="price-container">-->
 
-    <div class="price-container">
+<!--    {% regroup treatments by category as groups %}-->
 
-    {% regroup treatments by category as groups %}
+<!--    {% for group in groups %}-->
+<!--        <div class="price-box">-->
+<!--            <h3>{{ group.grouper }}</h3>-->
 
-    {% for group in groups %}
-        <div class="price-box">
-            <h3>{{ group.grouper }}</h3>
+<!--            {% for t in group.list %}-->
+<!--                <p>{{ t.name }} <span>₹{{ t.price }}</span></p>-->
+<!--            {% endfor %}-->
+<!--        </div>-->
+<!--    {% empty %}-->
+<!--        <p>No prices added yet.</p>-->
+<!--    {% endfor %}-->
 
-            {% for t in group.list %}
-                <p>{{ t.name }} <span>₹{{ t.price }}</span></p>
-            {% endfor %}
+<!--</div>-->
+    <div class="row g-4 justify-content-center">
+    {% for name, image in categories %}
+        <div class="col-md-4">
+            <a href="{% url 'category' name %}" class="card shadow border-0 text-center text-decoration-none">
+                <img src="{% static image %}" class="card-img-top" style="height: 220px; object-fit: cover;" alt="{{ name }}">
+                <h4 class="p-3 m-0 text-dark">{{ name }}</h4>
+            </a>
         </div>
-    {% empty %}
-        <p>No prices added yet.</p>
     {% endfor %}
-
 </div>
 </section>
 
@@ -212,7 +226,7 @@
                 <li>Beauty Consultation</li>
             </ul>
 
-            <a href="#contact" class="btn">Get Started</a>
+            <a href="#services" class="btn">Get Started</a>
         </div>
 
         <div class="pricing-card featured">
@@ -227,7 +241,7 @@
                 <li>Body Massage</li>
             </ul>
 
-            <a href="#contact" class="btn">Get Started</a>
+            <a href=#services" class="btn">Get Started</a>
         </div>
 
         <div class="pricing-card">
@@ -242,44 +256,23 @@
                 <li>Spa Treatments</li>
             </ul>
 
-            <a href="#contact" class="btn">Get Started</a>
+            <a href="#services" class="btn">Get Started</a>
         </div>
 
     </div>
 </section>
 
 <!-- TESTIMONIALS -->
+<!-- TESTIMONIALS -->
+<!-- TESTIMONIALS -->
 <section class="section testimonials">
-    <div class="section-heading">
-        <p class="subtitle">CUSTOMER FEEDBACK</p>
-        <h2>What Our Customers Say</h2>
-    </div>
-
-   <div class="card-container">
-
-    {% for r in reviews %}
-        <div class="testimonial-card text-center">
-
-            <h3 style="font-size: 18px; margin-bottom: 5px;">
-                {{ r.booking.customer.username|title }}
-            </h3>
-
-            <div style="color: #f5b301; font-size: 20px;">
-                {% for i in "12345" %}
-                    {% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}
-                {% endfor %}
-            </div>
-
-            <p style="margin: 10px 0;">"{{ r.comment }}"</p>
-
-            <small class="text-muted">{{ r.booking.treatment }}</small>
-
+    <a href="{% url 'reviews' %}" class="card shadow border-0 rounded-4 overflow-hidden mx-auto text-center text-decoration-none" style="max-width: 800px; width: 100%;">
+        <img src="{% static 'images/salon.jpg' %}" class="card-img-top" style="height: 380px; object-fit: cover;" alt="Customer reviews">
+        <div class="p-4">
+            <h3 class="text-dark">⭐ What Our Customers Say</h3>
+            <span class="btn register-submit mt-2">Click here for reviews →</span>
         </div>
-    {% empty %}
-        <p>No reviews yet.</p>
-    {% endfor %}
-
-</div>
+    </a>
 </section>
 
 <!-- STATISTICS -->
@@ -306,46 +299,46 @@
 </section>
 
 <!-- BLOG SECTION -->
-<section class="section blog" id="blog">
-    <div class="section-heading">
-        <p class="subtitle">LATEST NEWS</p>
-        <h2>Beauty Tips & Articles</h2>
-    </div>
+<!--<section class="section blog" id="blog">-->
+<!--    <div class="section-heading">-->
+<!--        <p class="subtitle">LATEST NEWS</p>-->
+<!--        <h2>Beauty Tips & Articles</h2>-->
+<!--    </div>-->
 
-    <div class="card-container">
+<!--    <div class="card-container">-->
 
-        <div class="blog-card">
-            <img src="{% static 'images/facial.jpg' %}" alt="Skincare">
-            <div class="blog-info">
-                <span>Beauty Tips</span>
-                <h3>How to Maintain Healthy Skin</h3>
-                <p>Discover simple skincare habits to keep your skin healthy and glowing.</p>
-                <a href="#contact">Read More →</a>
-            </div>
-        </div>
+<!--        <div class="blog-card">-->
+<!--            <img src="{% static 'images/facial.jpg' %}" alt="Skincare">-->
+<!--            <div class="blog-info">-->
+<!--                <span>Beauty Tips</span>-->
+<!--                <h3>How to Maintain Healthy Skin</h3>-->
+<!--                <p>Discover simple skincare habits to keep your skin healthy and glowing.</p>-->
+<!--                <a href="#contact">Read More →</a>-->
+<!--            </div>-->
+<!--        </div>-->
 
-        <div class="blog-card">
-            <img src="{% static 'images/hair.jpg' %}" alt="Hair Care">
-            <div class="blog-info">
-                <span>Hair Care</span>
-                <h3>Tips for Beautiful Hair</h3>
-                <p>Learn how to maintain strong, shiny and healthy hair.</p>
-                <a href="#contact">Read More →</a>
-            </div>
-        </div>
+<!--        <div class="blog-card">-->
+<!--            <img src="{% static 'images/hair.jpg' %}" alt="Hair Care">-->
+<!--            <div class="blog-info">-->
+<!--                <span>Hair Care</span>-->
+<!--                <h3>Tips for Beautiful Hair</h3>-->
+<!--                <p>Learn how to maintain strong, shiny and healthy hair.</p>-->
+<!--                <a href="#contact">Read More →</a>-->
+<!--            </div>-->
+<!--        </div>-->
 
-        <div class="blog-card">
-            <img src="{% static 'images/spa.jpg' %}" alt="Spa">
-            <div class="blog-info">
-                <span>Wellness</span>
-                <h3>Benefits of Spa Treatments</h3>
-                <p>Explore how spa treatments can help you relax and refresh.</p>
-                <a href="#contact">Read More →</a>
-            </div>
-        </div>
+<!--        <div class="blog-card">-->
+<!--            <img src="{% static 'images/spa.jpg' %}" alt="Spa">-->
+<!--            <div class="blog-info">-->
+<!--                <span>Wellness</span>-->
+<!--                <h3>Benefits of Spa Treatments</h3>-->
+<!--                <p>Explore how spa treatments can help you relax and refresh.</p>-->
+<!--                <a href="#contact">Read More →</a>-->
+<!--            </div>-->
+<!--        </div>-->
 
-    </div>
-</section>
+<!--    </div>-->
+<!--</section>-->
 
 <!-- GALLERY -->
 <section class="section gallery">
