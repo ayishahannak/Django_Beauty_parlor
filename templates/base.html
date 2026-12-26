@@ -35,11 +35,12 @@
     <nav class="nav-links">
         <a href="{% url 'home' %}">Home</a>
         <a href="{% url 'home' %}#about">About</a>
-        <a href="{% url 'profile' %}">Profile</a>
         <a href="{% url 'home' %}#services">Services</a>
         <a href="{% url 'home' %}#pricing">Pricing</a>
 <!--        <a href="{% url 'home' %}#blog">Blog</a>-->
         <a href="{% url 'home' %}#contact">Contact</a>
+
+        <a href="{% url 'profile' %}">Profile</a>
 
         {% if user.is_authenticated %}
             {% if user.is_superuser %}

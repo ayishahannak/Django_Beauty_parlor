@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 from .forms import StaffAddForm, StaffDetailsForm, UserForm
 from django.forms import modelform_factory
+from datetime import date
 
 # Manager Dashboard
 
@@ -117,18 +118,7 @@ def admin_bookings(request):
 
 
 
-@user_passes_test(is_admin, login_url='login')
-def dashboard(request):
-    avg = Feedback.objects.aggregate(a=Avg('rating'))['a']
 
-    cards = [
-        ('Total Customers', CustomerProfile.objects.count()),
-        ('Total Staff', StaffProfile.objects.count()),
-        ('Pending Bookings', Booking.objects.filter(status='pending').count()),
-        ('Completed Bookings', Booking.objects.filter(status='completed').count()),
-        ('Average Rating', f'{avg:.1f} ⭐' if avg else '-'),
-    ]
-    return render(request, 'manager/dashboard.html', {'cards': cards})
 
 
 

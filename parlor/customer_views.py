@@ -80,3 +80,10 @@ def toggle_wishlist(request, pk):
 def wishlist(request):
     items = Wishlist.objects.filter(customer=request.user)
     return render(request, 'customer/wishlist.html', {'items': items})
+
+
+@login_required(login_url='login')
+def receipt(request, pk):
+    booking = get_object_or_404(
+        Booking, pk=pk, customer=request.user, status='completed')
+    return render(request, 'customer/receipt.html', {'b': booking})

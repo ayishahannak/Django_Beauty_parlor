@@ -45,4 +45,7 @@ path('beauticians/add/', manager_views.staff_save, name='staff_add'),
 path('beauticians/<int:pk>/', manager_views.staff_save, name='staff_edit'),
 path('beauticians/<int:pk>/toggle/', manager_views.staff_toggle, name='staff_toggle'),
 
+
+path('receipt/<int:pk>/', customer_views.receipt, name='receipt'),
+
 ]

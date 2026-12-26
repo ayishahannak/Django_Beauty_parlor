@@ -241,6 +241,29 @@
             </div>
 
         </div>
+   <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+    <h5 class="mb-3 text-center" style="color: #c47a8b;">My Revenue</h5>
+
+    <div class="row g-3 text-center">
+        <div class="col-4">
+            <div class="rounded-3 p-3" style="background: #fdeef2;">
+                <p class="text-muted mb-1">Today</p><h4 class="m-0">₹{{ today_income }}</h4>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="rounded-3 p-3" style="background: #eef4fd;">
+                <p class="text-muted mb-1">This Month</p><h4 class="m-0">₹{{ month_income }}</h4>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="rounded-3 p-3" style="background: #edf9f1;">
+                <p class="text-muted mb-1">Total</p><h4 class="m-0">₹{{ total_income }}</h4>
+            </div>
+        </div>
+    </div>
+
+    <a href="{% url 'revenue' %}" class="text-center mt-3" style="color: #c47a8b;">View full report ➜</a>
+</div>
 
         <!-- Upcoming Work -->
         <div class="booking-card">
