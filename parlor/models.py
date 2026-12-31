@@ -80,6 +80,8 @@ class Booking(models.Model):
     staff = models.ForeignKey(StaffProfile, on_delete=models.SET_NULL, null=True, blank=True)
     status = models.CharField(max_length=10, choices=STATUS, default='pending')   # this was missing
     price = models.PositiveIntegerField(null=True, blank=True)
+    paid = models.BooleanField(default=False)
+    payment_method = models.CharField(max_length=10, blank=True)
 
     def save(self, *args, **kwargs):
         if self.status == 'completed' and self.price is None:

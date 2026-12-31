@@ -8,8 +8,8 @@ from .forms import RegisterForm
 from .models import CustomerProfile, StaffProfile, Booking, Treatment, Feedback, Wishlist , income
 from django.db.models import Q
 from datetime import timedelta, date
-
-
+from django.db.models import Count, Sum
+from django.db.models.functions import Coalesce
 from django.forms import modelform_factory
 from .forms import UserForm
 from datetime import timedelta
@@ -166,18 +166,22 @@ def revenue(request):
         ('This Week', income(week)),
         ('This Month', income(month)),
     ]
+
     labels, values = [], []
-    for i in range(5, -1, -1):  # last 6 months
+    for i in range(5, -1, -1):
         year, mon = divmod(today.year * 12 + today.month - 1 - i, 12)
         mon += 1
         labels.append(date(year, mon, 1).strftime('%b %Y'))
         values.append(income(done.filter(date__year=year, date__month=mon)))
 
-    top = max(values) or 1
-    chart = [(l, v, round(v * 100 / top)) for l, v in zip(labels, values)]
-    return render(request, 'revenue.html',
-                  {'cards': cards, 'bookings': month.order_by('-date'), 'chart': chart})
+    amount = Sum(Coalesce('price', 'treatment__price'))
+    by_treatment = month.values('treatment__name').annotate(
+        count=Count('id'), total=amount).order_by('-total')
 
+    return render(request, 'revenue.html', {
+        'cards': cards, 'by_treatment': by_treatment,
+        'labels': labels, 'values': values,
+    })
 
 
 

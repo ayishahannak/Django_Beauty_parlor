@@ -4,6 +4,7 @@ from django.contrib.auth.models import User
 from .models import Feedback, StaffProfile
 from django.utils import timezone
 from .models import Booking
+from datetime import datetime
 
 # class RegisterForm(UserCreationForm):
 #     role = forms.ChoiceField(
@@ -83,21 +84,30 @@ class BookingForm(forms.ModelForm):
 
     def clean(self):
         data = super().clean()
+        day = data.get('date')
+        slot = data.get('time')
+
+        # 1. past time today
+        if day == timezone.localdate() and slot:
+            if datetime.strptime(slot, '%I:%M %p').time() <= timezone.localtime().time():
+                raise forms.ValidationError('That time has already passed today. Choose a later time.')
+
+        # 2. same customer, same date and time
         already = Booking.objects.filter(
-            customer=self.user,
-            date=data.get('date'),
-            time=data.get('time'),
+            customer=self.user, date=day, time=slot,
         ).exclude(status__in=['rejected', 'cancelled'])
 
         if already.exists():
             raise forms.ValidationError('You already have a booking at this date and time.')
-        date = data.get('date')
-        if date:
+
+        # 3. all staff full
+        if day:
             capacity = sum(s.max_per_day for s in StaffProfile.objects.filter(user__is_active=True))
-            booked = Booking.objects.filter(date=date).exclude(
+            booked = Booking.objects.filter(date=day).exclude(
                 status__in=['rejected', 'cancelled']).count()
             if booked >= capacity:
                 raise forms.ValidationError('Fully booked on this date. Choose another day.')
+
         return data
 
 

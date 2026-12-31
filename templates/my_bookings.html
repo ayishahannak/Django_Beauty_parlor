@@ -4,15 +4,15 @@
 <div class="container" style="margin-top: 130px; margin-bottom: 50px;">
     <h3>My Bookings</h3>
 
-    <table class="table align-middle">
+        <table class="table align-middle">
         <tr>
-            <th>Name</th><th>Treatment</th><th>Date</th><th>Time</th>
-            <th>Staff</th><th>Status</th><th>Rating</th><th>Action</th>
+            {% if user.staffprofile %}<th>Name</th>{% endif %}<th>Treatment</th><th>Date</th><th>Time</th>
+            <th>Staff</th><th>Status</th><th>Rating</th><th>Payment</th><th>Action</th>
         </tr>
 
         {% for b in bookings %}
         <tr>
-            <td>{{ b.customer.username }}</td>
+            {% if user.staffprofile %}<td>{{ b.customer.username }}</td>{% endif %}
             <td>{{ b.treatment }}</td>
             <td>{{ b.date }}</td>
             <td>{{ b.time }}</td>
@@ -27,43 +27,59 @@
                 {% endif %}
             </td>
 
-          <td>
-    {% if b.customer == user and b.status == 'pending' or b.customer == user and b.status == 'accepted' %}
-        <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#cancel{{ b.id }}">
-            Cancel
-        </button>
+            <td>
+                {% if b.paid %}
+                    <span class="badge bg-success rounded-pill fs-6 px-4 py-2">Paid</span>
+                {% elif b.status == 'accepted' or b.status == 'completed' %}
+                    <span class="badge bg-warning text-dark rounded-pill fs-6 px-3 py-2">Unpaid</span>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
 
-        <div class="modal fade" id="cancel{{ b.id }}" tabindex="-1">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content">
-                    <div class="modal-body text-center">
-                        <h5>Cancel your {{ b.treatment }} booking?</h5>
-                        <form method="POST" action="{% url 'cancel_booking' b.id %}">
-                            {% csrf_token %}
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
-                            <button type="submit" class="btn btn-danger">Yes, cancel</button>
-                        </form>
+            <td>
+                {% if b.customer == user and not b.paid %}
+                    {% if b.status == 'accepted' or b.status == 'completed' %}
+                        <a href="{% url 'pay' b.id %}" class="btn btn-success btn-sm mb-1">Pay Now</a>
+                    {% endif %}
+                {% endif %}
+
+                {% if b.customer == user and b.status == 'pending' or b.customer == user and b.status == 'accepted' and not b.paid %}
+                    <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#cancel{{ b.id }}">
+                        Cancel
+                    </button>
+
+                    <div class="modal fade" id="cancel{{ b.id }}" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-body text-center">
+                                    <h5>Cancel your {{ b.treatment }} booking?</h5>
+                                    <form method="POST" action="{% url 'cancel_booking' b.id %}">
+                                        {% csrf_token %}
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                                        <button type="submit" class="btn btn-danger">Yes, cancel</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    {% elif b.staff.user == user and b.status == 'accepted' %}
-        <form method="POST" action="{% url 'complete_booking' b.id %}" class="m-0">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-success btn-sm">Mark Completed</button>
-        </form>
-  {% elif b.customer == user and b.status == 'completed' %}
-    {% if not b.feedback %}
-        <a href="{% url 'give_feedback' b.id %}" class="btn btn-warning btn-sm">Rate</a>
-    {% endif %}
-      <a href="{% url 'receipt' b.id %}" class="btn btn-outline-dark btn-sm">Receipt</a>
-{% else %}
-    -
-{% endif %}
-</td>
+                {% elif b.staff.user == user and b.status == 'accepted' %}
+                    <form method="POST" action="{% url 'complete_booking' b.id %}" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success btn-sm">Mark Completed</button>
+                    </form>
+                {% elif b.customer == user and b.status == 'completed' %}
+                    {% if not b.feedback %}
+                        <a href="{% url 'give_feedback' b.id %}" class="btn btn-warning btn-sm">Rate</a>
+                    {% endif %}
+                    <a href="{% url 'receipt' b.id %}" class="btn btn-outline-dark btn-sm">Receipt</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
         </tr>
         {% empty %}
-        <tr><td colspan="8">No bookings yet.</td></tr>
+        <tr><td colspan="9">No bookings yet.</td></tr>
         {% endfor %}
     </table>
 </div>

@@ -5,12 +5,13 @@ from django.core.exceptions import ValidationError
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Booking, StaffProfile ,CustomerProfile, Feedback , income
 from django.db.models import Avg
+from django.core.paginator import Paginator
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from .forms import StaffAddForm, StaffDetailsForm, UserForm
 from django.forms import modelform_factory
 from datetime import date
-
+from django.db.models import Avg, Count
 # Manager Dashboard
 
 def is_admin(user):
@@ -29,12 +30,17 @@ def dashboard(request):
         ('Completed Bookings', done.count()),
         ('Average Rating', f'{avg:.1f} ⭐' if avg else '-'),
     ]
+    staff_ratings = []
+    for s in StaffProfile.objects.filter(user__is_active=True):
+        r = Feedback.objects.filter(booking__staff=s).aggregate(a=Avg('rating'), c=Count('id'))
+        staff_ratings.append((s.user.username, round(r['a'] or 0, 1), r['c']))
+
 
     return render(request, 'manager/dashboard.html', {
         'cards': cards,
-        'today_income': income(done.filter(date=today)),
-        'month_income': income(done.filter(date__year=today.year, date__month=today.month)),
-        'total_income': income(done),
+        'staff_ratings': staff_ratings,
+        'staff_names': [row[0] for row in staff_ratings],
+        'staff_scores': [row[1] for row in staff_ratings],
     })
 
 
@@ -93,6 +99,9 @@ def admin_bookings(request):
         return redirect('admin_bookings')
     bookings = Booking.objects.order_by('-date')
 
+
+
+
     q = request.GET.get('q', '')
     status = request.GET.get('status', '')
     date = request.GET.get('date', '')
@@ -107,6 +116,7 @@ def admin_bookings(request):
         bookings = bookings.filter(date=date)
 
     bookings = list(bookings)
+    bookings = Paginator(bookings, 10).get_page(request.GET.get('page'))
     for b in bookings:
         busy = Booking.objects.filter(
             date=b.date, time=b.time, status='accepted'
@@ -116,7 +126,15 @@ def admin_bookings(request):
     return render(request, 'manager/bookings.html', {'bookings': bookings})
 
 
-
+@require_POST
+@user_passes_test(is_admin)
+def mark_paid(request, pk):
+    booking = get_object_or_404(
+        Booking, pk=pk, status__in=['accepted', 'completed'], paid=False)
+    booking.paid = True
+    booking.payment_method = 'Cash'
+    booking.save()
+    return redirect('admin_bookings')
 
 
 

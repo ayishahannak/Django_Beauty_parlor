@@ -18,17 +18,50 @@
             {% endfor %}
         </div>
 
-        <div class="card rounded-4 mt-4 p-4 text-center">
-            <h4>💰 Revenue</h4>
-            <div class="row">
-                <div class="col-md-4">Today<h3 class="text-success">₹{{ today_income }}</h3></div>
-                <div class="col-md-4">This Month<h3 class="text-info">₹{{ month_income }}</h3></div>
-                <div class="col-md-4">Total<h3 class="text-warning">₹{{ total_income }}</h3></div>
-            </div>
-            <a href="{% url 'revenue' %}" class="link-danger fw-bold">View full report ➜</a>
-        </div>
+      <a href="{% url 'revenue' %}" class="card border-0 shadow-lg rounded-5 mt-4 p-5 text-center text-white text-decoration-none"
+   style="background: linear-gradient(135deg, #4a2c3a, #c47a8b);">
+    <div style="font-size: 70px;">💰</div>
+    <h2 class="fw-bold">Revenue Report</h2>
+    <p class="fs-5">See daily, weekly and monthly income with charts</p>
+    <span class="btn btn-light btn-lg rounded-pill mx-auto px-5">View Report ➜</span>
+</a>
 
+<div class="card border-0 shadow rounded-4 mt-4 p-4 text-center">
+    <h4>⭐ Staff Ratings</h4>
 
+    <div class="mx-auto w-100" style="max-width: 650px;">
+        <canvas id="staffChart"></canvas>
+    </div>
+
+    <table class="table mt-3">
+        <tr><th>Staff</th><th>Rating</th><th>Reviews</th></tr>
+        {% for name, score, total in staff_ratings %}
+        <tr>
+            <td>{{ name|title }}</td>
+            <td>{% if total %}{{ score }} ⭐{% else %}-{% endif %}</td>
+            <td>{{ total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{{ staff_names|json_script:"staffNames" }}
+{{ staff_scores|json_script:"staffScores" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    new Chart(document.getElementById('staffChart'), {
+        type: 'bar',
+        data: {
+            labels: JSON.parse(document.getElementById('staffNames').textContent),
+            datasets: [{
+                label: 'Average rating',
+                data: JSON.parse(document.getElementById('staffScores').textContent),
+                backgroundColor: '#c47a8b'
+            }]
+        },
+        options: { scales: { y: { min: 0, max: 5 } } }
+    });
+</script>
 
         <div class="text-center mt-4">
             <a href="{% url 'admin_bookings' %}" class="btn btn-outline-light btn-lg rounded-pill px-5">Manage Bookings →</a>

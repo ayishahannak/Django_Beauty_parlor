@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card border-0 shadow mx-auto p-5 text-center"
+     style="max-width:420px; margin-top:130px; margin-bottom:50px; border-radius:20px;
+            background:linear-gradient(135deg,#fff0f5,#f3e8ff);">
+
+  <h4 class="mb-1" style="color:#d63384;">{{ booking.treatment.name }}</h4>
+  <p class="text-muted mb-0">{{ booking.date }} | {{ booking.time }}</p>
+  <h1 class="my-4" style="color:#6f42c1;">₹{{ price }}</h1>
+
+  <p class="text-danger">{{ error }}</p>
+  <button id="payBtn" class="btn btn-lg w-100 rounded-pill text-white"
+          style="background:#d63384;">Pay Now</button>
+
+  <form id="payForm" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="razorpay_payment_id" id="pid">
+    <input type="hidden" name="razorpay_signature" id="sig">
+  </form>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  document.getElementById('payBtn').onclick = function () {
+    new Razorpay({
+      key: "{{ key_id }}",
+      order_id: "{{ order.id }}",
+      name: "Beauty Bliss",
+      handler: function (r) {
+        document.getElementById('pid').value = r.razorpay_payment_id;
+        document.getElementById('sig').value = r.razorpay_signature;
+        document.getElementById('payForm').submit();
+      }
+    }).open();
+  };
+</script>
+{% endblock %}

@@ -11,11 +11,6 @@ from django.utils import timezone
 
 
 
-# Staff Dashboard
-# def staff_dashboard(request):
-#     done = mine.filter(status='completed')
-#     today = timezone.localdate()
-#     return render(request, 'staff/dashboard.html')
 
 @login_required(login_url='login')
 def staff_dashboard(request):
@@ -50,11 +45,12 @@ def specialists_view(request):
 
 
 
-@login_required(login_url='login')
 @require_POST
+@login_required(login_url='login')
 def complete_booking(request, pk):
     booking = get_object_or_404(
-        Booking, pk=pk, staff__user=request.user, status='accepted'
+        Booking, pk=pk, staff__user=request.user, status='accepted',
+        date__lte=timezone.localdate()
     )
     booking.status = 'completed'
     booking.save()

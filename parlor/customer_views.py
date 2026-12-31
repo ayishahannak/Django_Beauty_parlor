@@ -1,10 +1,11 @@
 
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404 , render, redirect
 from django.views.decorators.http import require_POST
 from .models import Booking ,Feedback , Treatment, Wishlist
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
 from .forms import BookingForm , FeedbackForm
+import razorpay
+from django.conf import settings
 
 
 # Customer Dashboard
@@ -87,3 +88,37 @@ def receipt(request, pk):
     booking = get_object_or_404(
         Booking, pk=pk, customer=request.user, status='completed')
     return render(request, 'customer/receipt.html', {'b': booking})
+
+
+
+
+@login_required(login_url='login')
+def pay(request, pk):
+    booking = get_object_or_404(
+        Booking, pk=pk, customer=request.user,
+        status__in=['accepted', 'completed'], paid=False)
+    client = razorpay.Client(
+        auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET))
+    error = ''
+
+    if request.method == 'POST':
+        try:
+            client.utility.verify_payment_signature({
+                'razorpay_order_id': request.session.get(f'order_{pk}'),
+                'razorpay_payment_id': request.POST.get('razorpay_payment_id'),
+                'razorpay_signature': request.POST.get('razorpay_signature'),
+            })
+            booking.paid = True
+            booking.payment_method = 'Razorpay'
+            booking.save()
+            return redirect('my_bookings')
+        except razorpay.errors.SignatureVerificationError:
+            error = 'Payment could not be verified.'
+
+    price = booking.price or booking.treatment.price
+    order = client.order.create({'amount': int(price * 100), 'currency': 'INR'})
+    request.session[f'order_{pk}'] = order['id']
+
+    return render(request, 'customer/pay.html', {
+        'booking': booking, 'price': price, 'order': order,
+        'key_id': settings.RAZORPAY_KEY_ID, 'error': error})

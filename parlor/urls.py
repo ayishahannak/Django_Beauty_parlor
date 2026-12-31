@@ -47,5 +47,7 @@ path('beauticians/<int:pk>/toggle/', manager_views.staff_toggle, name='staff_tog
 
 
 path('receipt/<int:pk>/', customer_views.receipt, name='receipt'),
+path('pay/<int:pk>/', customer_views.pay, name='pay'),
+path('mark-paid/<int:pk>/', manager_views.mark_paid, name='mark_paid'),
 
 ]
